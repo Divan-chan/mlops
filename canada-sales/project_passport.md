@@ -4,7 +4,7 @@
 Аналитик рынка получает прогноз суммарных продаж сигарет в Канаде на следующий месяц после публикации факта за предыдущий. Решение работает на CPU. Путь В, регрессия в scikit-learn.
 
 **Код и данные**  
-[Корень репозитория](./) · тег `v1.0` · экспериментальный коммит `2fb629a2a7913a5b2fdf86a2989af0d28aa6db5e`. Пакет с историей Git содержит этот коммит. Python 3.12.16, scikit-learn 1.6.1, MLflow 2.22.2, Airflow 2.11.0. Снимки окружений [модели](artifacts/environment.txt) и [оркестратора](artifacts/airflow_env.txt).
+[Репозиторий mlops](https://github.com/Divan-chan/mlops) · [Проект](https://github.com/Divan-chan/mlops/tree/main/canada-sales) · экспериментальный коммит `2fb629a2a7913a5b2fdf86a2989af0d28aa6db5e`.  Python 3.12.16, scikit-learn 1.6.1, MLflow 2.22.2, Airflow 2.11.0. Снимки окружений [модели](artifacts/environment.txt) и [оркестратора](artifacts/airflow_env.txt).
 
 [Statistics Canada, таблица 16-10-0044-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1610004401), вектор v28536414. [Снимок CSV](data/1610004401_databaseLoadingData.csv) за январь 2004 по декабрь 2025 содержит 264 месяца Total sales. VALUE делится на 1000, выход в млн стиков. Все версии и SHA-256 в [описании выпуска](artifacts/release.json).
 
@@ -44,7 +44,7 @@ DAG `monthly_sales` проверен в Airflow через dag.test(). [Граф
 **Сервис и эксплуатация**  
 GET /health, GET /version, POST /predict. [Восемь тестов](artifacts/tests.txt) прошли. На локальном Uvicorn проверены [выпуск](artifacts/smoke_active.json), [переход на резерв](artifacts/smoke_baseline.json) и [восстановление](artifacts/smoke_restored.json). В каждом цикле 14 допустимых и 6 ожидаемо отклонённых вызовов /predict. [Структурированные логи](artifacts/requests.jsonl) и [сводка](artifacts/latency.csv) включают также health и version. Среднее время вычисления прогноза Ridge около 0.475 мс на этой машине. Вход содержит одну дату и 12 чисел, размер локальной модели 663 байта. GPU, подписка и внешние вызовы не нужны.
 
-Для Docker подготовлен тег `canada-sales:v1` и [сценарий CI](.github/workflows/ci.yml). Локальный HTTP-прогон относится к Uvicorn. Проверка контейнера создаёт artifacts/local/docker.json. Статус удалённой сборки доступен в GitHub Actions после push.
+Для Docker подготовлен тег `canada-sales:v1` и [сценарий CI](../.github/workflows/canada-sales.yml). Локальный HTTP-прогон относится к Uvicorn. Проверка контейнера создаёт artifacts/local/docker.json. В [GitHub Actions](https://github.com/Divan-chan/mlops/actions/workflows/canada-sales.yml) успешный запуск сохраняет результаты проверки выпуска и отката в архив docker-results.
 
 **Контроль после выпуска**  
 В боевом журнале прогнозов связать request_id, целевой месяц, прогноз и версию. После публикации Total sales присоединить первый доступный факт по месяцу. Раз в месяц пересчитывать MAE по 12 закрытым месяцам. При MAE выше 150 или проигрыше сезонному методу проверить единицы, пропуски и пересмотры. При подтверждённой деградации переключить MODEL_VERSION на baseline, перезапустить API и повторить smoke-test. При доле 5xx выше 1% за последние 100 запросов проверить загрузку модели и логи. Не считать отказы 422 ошибками модели.
