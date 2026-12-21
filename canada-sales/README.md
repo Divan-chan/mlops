@@ -86,7 +86,7 @@ docker compose --profile lab stop
 <details>
 <summary>CI, логи и устранение ошибок</summary>
 
-[Canada Sales](../.github/workflows/canada-sales.yml) запускается при изменениях проекта через push или pull request. Для ручного запуска выберите Run workflow в GitHub Actions. Проверка [коммита 967be25](https://github.com/Divan-chan/mlops/commit/967be25) прошла успешно. Результаты Docker доступны в архиве `docker-results` на странице запуска.
+[Сценарий Canada Sales](../.github/workflows/canada-sales.yml) запускается при изменениях в проекте через push или pull request. Для ручного запуска откройте [GitHub Actions](https://github.com/Divan-chan/mlops/actions/workflows/canada-sales.yml) и выберите Run workflow. После успешной проверки скачайте архив `docker-results` со страницы запуска.
 
 | Что произошло | Что проверить |
 |---|---|

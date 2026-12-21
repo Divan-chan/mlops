@@ -44,7 +44,7 @@ Ridge оказалась точнее в 35 месяцах из 53. В сред�
 | Реестр | Модель `monthly-sales` версии 2 воспроизвела все 53 прогноза. API проверяет SHA-256 файла модели по [описанию выпуска](artifacts/release.json) |
 | Airflow | [Три запуска](artifacts/airflow.json) DAG `monthly_sales` через `dag.test()`. Первый выпустил версию 1. Во втором проверка качества остановила публикацию. Третий выпустил версию 2 с теми же метриками и хешем модели |
 | API | [8 тестов](artifacts/tests.txt) прошли. Из [20 запросов](eval/cases.jsonl) сервис принял 14 и ожидаемо отклонил 6 при [запуске](artifacts/smoke_active.json), [откате](artifacts/smoke_baseline.json) и [восстановлении](artifacts/smoke_restored.json) |
-| GitHub Actions | [Canada Sales](https://github.com/Divan-chan/mlops/actions/workflows/canada-sales.yml) №1 для [коммита 967be25](https://github.com/Divan-chan/mlops/commit/967be25) прошёл успешно. Проверка Docker включает переход на резерв и возврат к Ridge |
+| GitHub Actions | [Canada Sales](https://github.com/Divan-chan/mlops/actions/workflows/canada-sales.yml) проверяет качество модели, запускает тесты и проверяет в Docker переход на сезонный прогноз и возврат к Ridge |
 
 ## Что отслеживать после запуска
 
