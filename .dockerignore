@@ -1,0 +1,10 @@
+*
+!*.py
+!*.txt
+!gate.json
+!data/
+!data/*.csv
+!eval/
+!eval/*.jsonl
+!dags/
+!dags/*.py
