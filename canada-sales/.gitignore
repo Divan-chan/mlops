@@ -1,0 +1,8 @@
+.env
+state/
+.venv*/
+*.joblib
+__pycache__/
+*.db
+mlruns/
+.ipynb_checkpoints/

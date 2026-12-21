@@ -1,0 +1,85 @@
+{
+  "graph": {
+    "prepare": [
+      "evaluate"
+    ],
+    "evaluate": [
+      "validate"
+    ],
+    "validate": [
+      "publish"
+    ],
+    "publish": []
+  },
+  "history": [
+    {
+      "id": "manual__2026-12-21T18:08:07.394739+00:00",
+      "tasks": {
+        "prepare": "success",
+        "evaluate": "success",
+        "validate": "success",
+        "publish": "success"
+      },
+      "runs": {
+        "baseline": "a251dd965b954dc9b08634beb0199676",
+        "candidate": "2fa6eb74f61d4b2aa6ef17456ccafa36",
+        "broken": "8999509d0b6c4683b32dbf7b5f0ea6e0"
+      },
+      "active_run": "2fa6eb74f61d4b2aa6ef17456ccafa36",
+      "registry": 1,
+      "commit": "2fb629a2a7913a5b2fdf86a2989af0d28aa6db5e",
+      "scores": {
+        "baseline": 125.38416981132075,
+        "candidate": 72.70196226415095,
+        "broken": 1170.8412264150943
+      },
+      "model": "55b690dddd1ca59145e63072e049169c24fad5ee9f1b49886b84ee29e2e97ff8"
+    },
+    {
+      "id": "manual__2026-12-21T18:09:07.394739+00:00",
+      "tasks": {
+        "prepare": "success",
+        "evaluate": "success",
+        "validate": "failed",
+        "publish": "upstream_failed"
+      },
+      "runs": {
+        "baseline": "d4b83178fe80430291a83552f49cfecd",
+        "candidate": "6cca978a1dc540cc88d5af05ae892160",
+        "broken": "67c6932eb3264fbda4f8436fb59ca9f8"
+      },
+      "active_run": "2fa6eb74f61d4b2aa6ef17456ccafa36",
+      "registry": 1,
+      "commit": "2fb629a2a7913a5b2fdf86a2989af0d28aa6db5e",
+      "scores": {
+        "baseline": 125.38416981132075,
+        "candidate": 72.70196226415095,
+        "broken": 1170.8412264150943
+      },
+      "model": "55b690dddd1ca59145e63072e049169c24fad5ee9f1b49886b84ee29e2e97ff8"
+    },
+    {
+      "id": "manual__2026-12-21T18:10:07.394739+00:00",
+      "tasks": {
+        "prepare": "success",
+        "evaluate": "success",
+        "validate": "success",
+        "publish": "success"
+      },
+      "runs": {
+        "baseline": "046fe6d0060e4e2f92df3744c642b46b",
+        "candidate": "7e69fab3548647fb847b7fb1241d9457",
+        "broken": "d39b58bae89d497e9262d91d536a1989"
+      },
+      "active_run": "7e69fab3548647fb847b7fb1241d9457",
+      "registry": 2,
+      "commit": "2fb629a2a7913a5b2fdf86a2989af0d28aa6db5e",
+      "scores": {
+        "baseline": 125.38416981132075,
+        "candidate": 72.70196226415095,
+        "broken": 1170.8412264150943
+      },
+      "model": "55b690dddd1ca59145e63072e049169c24fad5ee9f1b49886b84ee29e2e97ff8"
+    }
+  ]
+}

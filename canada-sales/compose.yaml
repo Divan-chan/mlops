@@ -1,0 +1,33 @@
+services:
+  api:
+    image: canada-sales:v1
+    build:
+      context: .
+      target: api
+      args:
+        GIT_SHA: ${GIT_SHA:-local}
+    environment:
+      MODEL_VERSION: ${MODEL_VERSION:-active}
+    ports: ["127.0.0.1:8000:8000"]
+  lab:
+    image: canada-lab:v1
+    build:
+      context: .
+      target: lab
+      args:
+        GIT_SHA: ${GIT_SHA:-local}
+    volumes: ["labdata:/app/state", "./artifacts/local:/app/artifacts"]
+    profiles: [lab]
+  mlflow:
+    image: canada-lab:v1
+    command: ["mlflow","ui","--backend-store-uri","sqlite:////app/state/mlflow.db","--host","0.0.0.0","--workers","1"]
+    ports: ["127.0.0.1:5000:5000"]
+    volumes: ["labdata:/app/state"]
+    profiles: [lab]
+  release:
+    image: canada-sales:v1
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: ["labdata:/app/state:ro"]
+    profiles: [lab]
+volumes:
+  labdata:
