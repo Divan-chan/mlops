@@ -1,0 +1,152 @@
+{
+  "summary": {
+    "version": "baseline",
+    "valid": 14,
+    "rejected": 6,
+    "mean_ms": 1.526
+  },
+  "requests": [
+    {
+      "case": "M01",
+      "status": 200,
+      "ms": 2.274,
+      "sales": 1838.825,
+      "version": "baseline",
+      "request_id": "9755a92e55164a52a3f1535c23d971e5"
+    },
+    {
+      "case": "M02",
+      "status": 200,
+      "ms": 1.319,
+      "sales": 1541.495,
+      "version": "baseline",
+      "request_id": "256c618497514d679a3e2989022b9d57"
+    },
+    {
+      "case": "M03",
+      "status": 200,
+      "ms": 1.261,
+      "sales": 1527.933,
+      "version": "baseline",
+      "request_id": "aeea4dde73bb48c9aaf114fbf3246e3c"
+    },
+    {
+      "case": "M04",
+      "status": 200,
+      "ms": 1.173,
+      "sales": 1418.87,
+      "version": "baseline",
+      "request_id": "45f7463dfcfb4d59bd604ea8847af6c2"
+    },
+    {
+      "case": "M05",
+      "status": 200,
+      "ms": 1.076,
+      "sales": 1808.851,
+      "version": "baseline",
+      "request_id": "c73ce59929c645f6bc22b3d18790efc2"
+    },
+    {
+      "case": "M06",
+      "status": 200,
+      "ms": 1.241,
+      "sales": 1295.528,
+      "version": "baseline",
+      "request_id": "b62e1e06c4624cf6bfd16a46e833d692"
+    },
+    {
+      "case": "M07",
+      "status": 200,
+      "ms": 1.982,
+      "sales": 1233.46,
+      "version": "baseline",
+      "request_id": "bf190941e20c44a886b890a65aed46c5"
+    },
+    {
+      "case": "M08",
+      "status": 200,
+      "ms": 1.595,
+      "sales": 1476.132,
+      "version": "baseline",
+      "request_id": "a815c3a19c5a415db2f30b2fae5bb865"
+    },
+    {
+      "case": "M09",
+      "status": 200,
+      "ms": 1.295,
+      "sales": 1441.452,
+      "version": "baseline",
+      "request_id": "2d06c1da1b8b45f4861f739ac69c7c84"
+    },
+    {
+      "case": "M10",
+      "status": 200,
+      "ms": 1.801,
+      "sales": 1275.407,
+      "version": "baseline",
+      "request_id": "9f3d20575ccd430983f346db71442cb8"
+    },
+    {
+      "case": "M11",
+      "status": 200,
+      "ms": 1.733,
+      "sales": 1670.596,
+      "version": "baseline",
+      "request_id": "d6716dad88b9446bb91a1cc35f2f09d1"
+    },
+    {
+      "case": "M12",
+      "status": 200,
+      "ms": 1.438,
+      "sales": 1324.338,
+      "version": "baseline",
+      "request_id": "3ef9edc02437482282743753b6848a49"
+    },
+    {
+      "case": "range0",
+      "status": 200,
+      "ms": 1.349,
+      "sales": 0.001,
+      "version": "baseline",
+      "request_id": "b404eb6066714093a80ba91f656f599c"
+    },
+    {
+      "case": "range1",
+      "status": 200,
+      "ms": 1.827,
+      "sales": 10000.0,
+      "version": "baseline",
+      "request_id": "54fd379c925842cf99e7b3b02153eed7"
+    },
+    {
+      "case": "range2",
+      "status": 422,
+      "ms": 1.25
+    },
+    {
+      "case": "range3",
+      "status": 422,
+      "ms": 1.348
+    },
+    {
+      "case": "range4",
+      "status": 422,
+      "ms": 1.114
+    },
+    {
+      "case": "range5",
+      "status": 422,
+      "ms": 1.133
+    },
+    {
+      "case": "empty",
+      "status": 422,
+      "ms": 0.947
+    },
+    {
+      "case": "bad_date",
+      "status": 422,
+      "ms": 0.964
+    }
+  ]
+}

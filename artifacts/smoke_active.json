@@ -1,0 +1,152 @@
+{
+  "summary": {
+    "version": "55b690dddd1ca59145e63072e049169c24fad5ee9f1b49886b84ee29e2e97ff8",
+    "valid": 14,
+    "rejected": 6,
+    "mean_ms": 1.949
+  },
+  "requests": [
+    {
+      "case": "M01",
+      "status": 200,
+      "ms": 3.197,
+      "sales": 1434.933,
+      "version": "55b690dddd1ca59145e63072e049169c24fad5ee9f1b49886b84ee29e2e97ff8",
+      "request_id": "1bb9713a397343c395ab9c21b03cc7b1"
+    },
+    {
+      "case": "M02",
+      "status": 200,
+      "ms": 2.169,
+      "sales": 1356.532,
+      "version": "55b690dddd1ca59145e63072e049169c24fad5ee9f1b49886b84ee29e2e97ff8",
+      "request_id": "2ecb0e50b99e4e56baac8131e7ae696e"
+    },
+    {
+      "case": "M03",
+      "status": 200,
+      "ms": 1.902,
+      "sales": 1320.929,
+      "version": "55b690dddd1ca59145e63072e049169c24fad5ee9f1b49886b84ee29e2e97ff8",
+      "request_id": "741007833982417fb6d106fc3abb1282"
+    },
+    {
+      "case": "M04",
+      "status": 200,
+      "ms": 1.848,
+      "sales": 1277.036,
+      "version": "55b690dddd1ca59145e63072e049169c24fad5ee9f1b49886b84ee29e2e97ff8",
+      "request_id": "209878f323e14d618401d1f9385419c2"
+    },
+    {
+      "case": "M05",
+      "status": 200,
+      "ms": 2.272,
+      "sales": 1436.579,
+      "version": "55b690dddd1ca59145e63072e049169c24fad5ee9f1b49886b84ee29e2e97ff8",
+      "request_id": "7291e9e7239c4804bd680a60c18d954f"
+    },
+    {
+      "case": "M06",
+      "status": 200,
+      "ms": 1.622,
+      "sales": 1078.796,
+      "version": "55b690dddd1ca59145e63072e049169c24fad5ee9f1b49886b84ee29e2e97ff8",
+      "request_id": "4c0714a550844317baca78b08ef54ae7"
+    },
+    {
+      "case": "M07",
+      "status": 200,
+      "ms": 1.638,
+      "sales": 1105.583,
+      "version": "55b690dddd1ca59145e63072e049169c24fad5ee9f1b49886b84ee29e2e97ff8",
+      "request_id": "a3b0878b67db46199920ac0be0beca2f"
+    },
+    {
+      "case": "M08",
+      "status": 200,
+      "ms": 1.628,
+      "sales": 1240.044,
+      "version": "55b690dddd1ca59145e63072e049169c24fad5ee9f1b49886b84ee29e2e97ff8",
+      "request_id": "dab8deb5cfe04de3ae42f79f896dc0f8"
+    },
+    {
+      "case": "M09",
+      "status": 200,
+      "ms": 1.668,
+      "sales": 1264.525,
+      "version": "55b690dddd1ca59145e63072e049169c24fad5ee9f1b49886b84ee29e2e97ff8",
+      "request_id": "cda4f1f60be0408d9f7a1a9385dfdf62"
+    },
+    {
+      "case": "M10",
+      "status": 200,
+      "ms": 1.823,
+      "sales": 1391.265,
+      "version": "55b690dddd1ca59145e63072e049169c24fad5ee9f1b49886b84ee29e2e97ff8",
+      "request_id": "cae75aff1183401b843f75d72d4eff95"
+    },
+    {
+      "case": "M11",
+      "status": 200,
+      "ms": 1.852,
+      "sales": 1412.274,
+      "version": "55b690dddd1ca59145e63072e049169c24fad5ee9f1b49886b84ee29e2e97ff8",
+      "request_id": "2d308b317ac04e8ab90755c87e905d84"
+    },
+    {
+      "case": "M12",
+      "status": 200,
+      "ms": 2.004,
+      "sales": 1353.1,
+      "version": "55b690dddd1ca59145e63072e049169c24fad5ee9f1b49886b84ee29e2e97ff8",
+      "request_id": "376aba959c774f548debe3b37470ef1e"
+    },
+    {
+      "case": "range0",
+      "status": 200,
+      "ms": 1.836,
+      "sales": 0.001,
+      "version": "55b690dddd1ca59145e63072e049169c24fad5ee9f1b49886b84ee29e2e97ff8",
+      "request_id": "3fac9ff61f5844cebd01fdd7638531e6"
+    },
+    {
+      "case": "range1",
+      "status": 200,
+      "ms": 1.832,
+      "sales": 8060.612,
+      "version": "55b690dddd1ca59145e63072e049169c24fad5ee9f1b49886b84ee29e2e97ff8",
+      "request_id": "422718418d44426a9c599e0c2e59de72"
+    },
+    {
+      "case": "range2",
+      "status": 422,
+      "ms": 1.228
+    },
+    {
+      "case": "range3",
+      "status": 422,
+      "ms": 1.408
+    },
+    {
+      "case": "range4",
+      "status": 422,
+      "ms": 1.242
+    },
+    {
+      "case": "range5",
+      "status": 422,
+      "ms": 1.328
+    },
+    {
+      "case": "empty",
+      "status": 422,
+      "ms": 1.099
+    },
+    {
+      "case": "bad_date",
+      "status": 422,
+      "ms": 1.141
+    }
+  ]
+}

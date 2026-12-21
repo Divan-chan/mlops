@@ -1,0 +1,13 @@
+test_api (test_project.Tests.test_api) ... ok
+test_bad_input (test_project.Tests.test_bad_input) ... ok
+test_block (test_project.Tests.test_block) ... ok
+test_cases (test_project.Tests.test_cases) ... ok
+test_empty (test_project.Tests.test_empty) ... ok
+test_limits (test_project.Tests.test_limits) ... ok
+test_tamper (test_project.Tests.test_tamper) ... ok
+test_windows (test_project.Tests.test_windows) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.156s
+
+OK

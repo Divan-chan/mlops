@@ -1,0 +1,34 @@
+{
+  "scores": {
+    "baseline": 125.38416981132075,
+    "candidate": 72.70196226415095,
+    "broken": 1170.8412264150943
+  },
+  "inputs": {
+    "files": {
+      "1610004401_databaseLoadingData.csv": "e78291a2a22d7761a16ddff461e6386e84287493e34905e6e35dbe04b7889ec2",
+      "cases.jsonl": "be6eba67512bcd7c9dd3bc84976a2519a3f0d220734de5b293e768f42c09b257",
+      "gate.json": "3e27f8df8459b10de207bd38fb2d0a984b9eb1a22ba7fe71470ad7c8ab20fc0a",
+      "model.py": "4d0b869cd1754c2b97fa7f9a99be80e92c2d371271f3bc0e82972c817dfc8593",
+      "pipeline.py": "f6f5d7dc77464b882d51561b5bd4c13307d65a02635cd6a798d7f08019e4a939",
+      "app.py": "193dfe8212fef1c485f8576eea266e8743d6ce3a668c695b260416327203d1ce",
+      "tracking.py": "f2f19116c5f0f83a6f328e17bafbeff08aff5357fe0eea5999c6854ebd6c427e",
+      "requirements.txt": "dbce5e7531e2d7ac591ef58c62aa21268d2b761296c4f1b6150aa138a1f1ded7",
+      "tracking.txt": "d7a48d3b4bfc362f062c5fc16a4810c516553ff4a05caffed51210d51e4fd2da",
+      "airflow.txt": "645f9f4038df35666d8b2c98c09445daf874c1126e5868fd05d1175e73f223da",
+      "sales.py": "d33cc4d05d7cbe1ccd1351fc32a9cf6d4480f1e662fa5e21fe83c73ec673dcc0"
+    },
+    "train": "b1c0362e7d20c01c097ac61849bd50a0fc05363a4ce8ff12bebcf1fb35433cb4",
+    "test": "5bc534802f7b186e3e351348450eced478769c4856b54d72e0b0106b52ab2286"
+  },
+  "model": "55b690dddd1ca59145e63072e049169c24fad5ee9f1b49886b84ee29e2e97ff8",
+  "commit": "2fb629a2a7913a5b2fdf86a2989af0d28aa6db5e",
+  "predictions": "2b8e30aca6bd9b9a17a9c97717c52f3b4b910a1169196d79f09f09f7b7700970",
+  "python": "3.12.16",
+  "runs": {
+    "baseline": "046fe6d0060e4e2f92df3744c642b46b",
+    "candidate": "7e69fab3548647fb847b7fb1241d9457",
+    "broken": "d39b58bae89d497e9262d91d536a1989"
+  },
+  "registry": 2
+}

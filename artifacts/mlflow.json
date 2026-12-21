@@ -1,0 +1,181 @@
+{
+  "model": "monthly-sales",
+  "version": "2",
+  "checked_rows": 53,
+  "runs": [
+    {
+      "name": "baseline",
+      "id": "a251dd965b954dc9b08634beb0199676",
+      "status": "FINISHED",
+      "metrics": {
+        "mae": 125.38416981132075
+      },
+      "params": {
+        "limit": "150",
+        "max_ratio_to_baseline": "1.0",
+        "train_end": "2021-07-01",
+        "test_end": "2025-12-01",
+        "rule": "lag12"
+      },
+      "commit": "2fb629a2a7913a5b2fdf86a2989af0d28aa6db5e",
+      "eval": "5bc534802f7b186e3e351348450eced478769c4856b54d72e0b0106b52ab2286"
+    },
+    {
+      "name": "candidate",
+      "id": "2fa6eb74f61d4b2aa6ef17456ccafa36",
+      "status": "FINISHED",
+      "metrics": {
+        "mae": 72.70196226415095
+      },
+      "params": {
+        "limit": "150",
+        "max_ratio_to_baseline": "1.0",
+        "train_end": "2021-07-01",
+        "test_end": "2025-12-01",
+        "alpha": "0.1",
+        "copy_X": "True",
+        "fit_intercept": "True",
+        "max_iter": "None",
+        "positive": "False",
+        "random_state": "None",
+        "solver": "svd",
+        "tol": "0.0001"
+      },
+      "commit": "2fb629a2a7913a5b2fdf86a2989af0d28aa6db5e",
+      "eval": "5bc534802f7b186e3e351348450eced478769c4856b54d72e0b0106b52ab2286"
+    },
+    {
+      "name": "broken",
+      "id": "8999509d0b6c4683b32dbf7b5f0ea6e0",
+      "status": "FINISHED",
+      "metrics": {
+        "mae": 1170.8412264150943
+      },
+      "params": {
+        "limit": "150",
+        "max_ratio_to_baseline": "1.0",
+        "train_end": "2021-07-01",
+        "test_end": "2025-12-01",
+        "rule": "zero"
+      },
+      "commit": "2fb629a2a7913a5b2fdf86a2989af0d28aa6db5e",
+      "eval": "5bc534802f7b186e3e351348450eced478769c4856b54d72e0b0106b52ab2286"
+    },
+    {
+      "name": "baseline",
+      "id": "d4b83178fe80430291a83552f49cfecd",
+      "status": "FINISHED",
+      "metrics": {
+        "mae": 125.38416981132075
+      },
+      "params": {
+        "limit": "150",
+        "max_ratio_to_baseline": "1.0",
+        "train_end": "2021-07-01",
+        "test_end": "2025-12-01",
+        "rule": "lag12"
+      },
+      "commit": "2fb629a2a7913a5b2fdf86a2989af0d28aa6db5e",
+      "eval": "5bc534802f7b186e3e351348450eced478769c4856b54d72e0b0106b52ab2286"
+    },
+    {
+      "name": "candidate",
+      "id": "6cca978a1dc540cc88d5af05ae892160",
+      "status": "FINISHED",
+      "metrics": {
+        "mae": 72.70196226415095
+      },
+      "params": {
+        "limit": "150",
+        "max_ratio_to_baseline": "1.0",
+        "train_end": "2021-07-01",
+        "test_end": "2025-12-01",
+        "alpha": "0.1",
+        "copy_X": "True",
+        "fit_intercept": "True",
+        "max_iter": "None",
+        "positive": "False",
+        "random_state": "None",
+        "solver": "svd",
+        "tol": "0.0001"
+      },
+      "commit": "2fb629a2a7913a5b2fdf86a2989af0d28aa6db5e",
+      "eval": "5bc534802f7b186e3e351348450eced478769c4856b54d72e0b0106b52ab2286"
+    },
+    {
+      "name": "broken",
+      "id": "67c6932eb3264fbda4f8436fb59ca9f8",
+      "status": "FINISHED",
+      "metrics": {
+        "mae": 1170.8412264150943
+      },
+      "params": {
+        "limit": "150",
+        "max_ratio_to_baseline": "1.0",
+        "train_end": "2021-07-01",
+        "test_end": "2025-12-01",
+        "rule": "zero"
+      },
+      "commit": "2fb629a2a7913a5b2fdf86a2989af0d28aa6db5e",
+      "eval": "5bc534802f7b186e3e351348450eced478769c4856b54d72e0b0106b52ab2286"
+    },
+    {
+      "name": "baseline",
+      "id": "046fe6d0060e4e2f92df3744c642b46b",
+      "status": "FINISHED",
+      "metrics": {
+        "mae": 125.38416981132075
+      },
+      "params": {
+        "limit": "150",
+        "max_ratio_to_baseline": "1.0",
+        "train_end": "2021-07-01",
+        "test_end": "2025-12-01",
+        "rule": "lag12"
+      },
+      "commit": "2fb629a2a7913a5b2fdf86a2989af0d28aa6db5e",
+      "eval": "5bc534802f7b186e3e351348450eced478769c4856b54d72e0b0106b52ab2286"
+    },
+    {
+      "name": "candidate",
+      "id": "7e69fab3548647fb847b7fb1241d9457",
+      "status": "FINISHED",
+      "metrics": {
+        "mae": 72.70196226415095
+      },
+      "params": {
+        "limit": "150",
+        "max_ratio_to_baseline": "1.0",
+        "train_end": "2021-07-01",
+        "test_end": "2025-12-01",
+        "alpha": "0.1",
+        "copy_X": "True",
+        "fit_intercept": "True",
+        "max_iter": "None",
+        "positive": "False",
+        "random_state": "None",
+        "solver": "svd",
+        "tol": "0.0001"
+      },
+      "commit": "2fb629a2a7913a5b2fdf86a2989af0d28aa6db5e",
+      "eval": "5bc534802f7b186e3e351348450eced478769c4856b54d72e0b0106b52ab2286"
+    },
+    {
+      "name": "broken",
+      "id": "d39b58bae89d497e9262d91d536a1989",
+      "status": "FINISHED",
+      "metrics": {
+        "mae": 1170.8412264150943
+      },
+      "params": {
+        "limit": "150",
+        "max_ratio_to_baseline": "1.0",
+        "train_end": "2021-07-01",
+        "test_end": "2025-12-01",
+        "rule": "zero"
+      },
+      "commit": "2fb629a2a7913a5b2fdf86a2989af0d28aa6db5e",
+      "eval": "5bc534802f7b186e3e351348450eced478769c4856b54d72e0b0106b52ab2286"
+    }
+  ]
+}
