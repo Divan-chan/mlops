@@ -1,35 +1,33 @@
 # Прогноз месячных продаж сигарет в Канаде
 
-После закрытия месяца рыночный аналитик вводит последние 12 объёмов продаж и получает оценку на следующий месяц в млн стиков. Путь В, классическое машинное обучение. На 53 контрольных месяцах Ridge снизила MAE со 125.38 до 72.70 млн стиков относительно того же месяца год назад.
+Сервис помогает аналитику оценить продажи на следующий месяц по фактам за последние 12 месяцев. Данные взяты из [Statistics Canada, таблица 16-10-0044-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1610004401). В [исходном CSV](data/1610004401_databaseLoadingData.csv) доступны 264 месяца с января 2004 по декабрь 2025 года. Показатель Total sales переведён из тысяч в млн стиков.
 
-[Паспорт проекта и разбор ошибок](project_passport.md) · [Результаты по месяцам](artifacts/predictions.csv) · [Проверки Airflow](artifacts/airflow.json) · [Эксперименты MLflow](artifacts/mlflow.json)
+## Результаты
 
-![Фактические продажи, два прогноза и помесячная ошибка](artifacts/forecast.png)
+На тесте с августа 2021 по декабрь 2025 года средняя абсолютная ошибка Ridge была **на 42% ниже**, чем у сезонного прогноза. Каждый прогноз использует только данные, доступные до начала месяца.
 
-## Источник и границы
+| Модель | MAE, млн стиков | WAPE |
+|---|---:|---:|
+| Продажи за тот же месяц прошлого года | 125.38 | 10.71% |
+| Ridge | 72.70 | 6.21% |
 
-Источник — Statistics Canada, [таблица 16-10-0044-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1610004401), [условия использования](https://www.statcan.gc.ca/en/reference/licence). В репозитории сохранён [исходный CSV](data/1610004401_databaseLoadingData.csv) за 2004–2025 годы. Используются Canada, Cigarettes [2402.20], Total sales. Единица исходного ряда — тысяча сигарет. Для перевода в миллионы значение делится на 1000. Расчёты и интерпретация выполнены для учебного проекта. Для воспроизведения используйте сохранённый снимок.
+[Паспорт и разбор ошибок](project_passport.md), [График](artifacts/forecast.png), [Прогнозы по месяцам](artifacts/predictions.csv), [GitHub Actions](https://github.com/Divan-chan/mlops/actions/workflows/canada-sales.yml)
 
-## Запуск на Windows
+## Быстрый запуск
 
-Откройте папку canada-sales внутри mlops в VS Code. Включите Docker Desktop с Linux-контейнерами. На компьютере нужны Git, Docker Compose и Python 3.10 или новее. Внутри образов используется Python 3.12. Команды для PowerShell выполняются из папки с compose.yaml. Внешние ключи не нужны. Для первой установки нужен интернет. На время сборки оставьте несколько ГБ свободного места.
+Из корня репозитория выполните команды в PowerShell. Нужны Git, Python 3.10+ и Docker Desktop с Linux-контейнерами. Достаточно CPU. Данные входят в проект, ключи не требуются.
 
 ```powershell
+Set-Location canada-sales
 python docker_check.py
 ```
 
-Команда собирает API с обучением на открытом CSV, запускает тесты, проверяет HTTP, переключает версию на baseline и восстанавливает active. Ожидается Docker OK. Подтверждение сохраняется в artifacts/local/docker.json. [Swagger](http://127.0.0.1:8000/docs) остаётся доступен. Для просмотра и остановки используйте следующие команды.
+Команда собирает образ, проверяет API, переключает сервис на резервную модель и возвращает Ridge. После сообщения `Docker OK` откройте [Swagger](http://127.0.0.1:8000/docs). Остальные команды выполняются из папки `canada-sales`.
 
-```powershell
-docker compose logs api
-docker compose stop api
-```
+<details>
+<summary>Пример прогноза и проверка сервиса</summary>
 
-Для отдельного запуска API достаточно `docker compose up -d --build api`. Проверка вручную выполняется командой `docker compose exec -T api python smoke.py active`.
-
-## Пример запроса
-
-Передайте 12 чисел от самого старого месяца к последнему закрытому. В примере использованы январь–декабрь 2025. Для активной модели прогноз на январь 2026 составляет 834.808 млн стиков. Факта за этот месяц в выгрузке нет.
+Передайте первый день прогнозируемого месяца и 12 объёмов продаж в млн стиков от самого раннего к последнему.
 
 ```powershell
 Invoke-RestMethod http://127.0.0.1:8000/health
@@ -38,11 +36,30 @@ $body = '{"month":"2026-01-01","sales":[850.835,817.232,971.340,1050.092,1146.57
 Invoke-RestMethod http://127.0.0.1:8000/predict -Method Post -ContentType application/json -Body $body
 ```
 
-Ответ содержит sales, version и request_id. Заголовок X-Request-ID доступен также при ошибке ввода. Для ручного отката задайте `$env:MODEL_VERSION='baseline'`, выполните `docker compose up -d --force-recreate api`, после готовности выполните `docker compose exec -T api python smoke.py baseline`. Для возврата задайте `$env:MODEL_VERSION='active'` и повторите перезапуск с проверкой active.
+Ожидаемый прогноз на январь 2026 года составляет 834.808 млн стиков. Ответ содержит `sales`, `version` и `request_id`. Факта за этот месяц в выгрузке нет.
 
-## Airflow и MLflow в Docker
+</details>
 
-Для этого блока сборку API можно выполнить отдельно. Airflow работает в своём окружении внутри lab. Существующую установку на Windows менять не требуется.
+<details>
+<summary>Обучение, оценка и тесты без Docker</summary>
+
+Путь В, регрессия в scikit-learn. Для локального запуска используйте Python 3.12.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements.txt
+.\.venv\Scripts\python benchmark.py
+.\.venv\Scripts\python pipeline.py
+.\.venv\Scripts\python -m unittest -v
+.\.venv\Scripts\python -m uvicorn app:create_app --factory --port 8000
+```
+
+Пайплайн готовит данные, сравнивает модели, проверяет качество и публикует выпуск. Каждый шаг доступен отдельно через `python pipeline.py prepare`, `evaluate`, `validate` или `publish`. MAE должна быть не выше 150 млн стиков и не хуже сезонного прогноза. Дополнительно проверяются [20 сценариев API](eval/cases.jsonl).
+
+</details>
+
+<details>
+<summary>Airflow, MLflow и контроль выпуска</summary>
 
 ```powershell
 $env:GIT_SHA = git rev-parse HEAD
@@ -51,7 +68,9 @@ docker compose --profile lab run --rm lab
 docker compose --profile lab up -d mlflow
 ```
 
-Выполняются три реальных локальных запуска DAG через dag.test() без постоянного планировщика. Во втором запуске ожидается BLOCK в validate. Успешное завершение всей проверки отмечено Airflow OK и Registry OK. Результаты записываются в artifacts/local. [MLflow](http://127.0.0.1:5000) показывает эксперимент canada-sales и модель monthly-sales. Номера версий растут при каждом новом выпуске. В контейнерах используется том labdata. Для проверки именно модели из DAG после сборки API выполните
+DAG `monthly_sales` проходит успешный запуск, блокировку нулевого прогноза и повторный выпуск. Во втором запуске ожидается `BLOCK`. В конце должны появиться `Airflow OK` и `Registry OK`. В [MLflow](http://127.0.0.1:5000) откройте эксперимент `canada-sales` и модель `monthly-sales`.
+
+Чтобы проверить зарегистрированный выпуск после сборки API, остановите основной сервис и подключите опубликованную модель.
 
 ```powershell
 docker compose stop api
@@ -60,57 +79,32 @@ docker compose --profile lab exec -T release python smoke.py active
 docker compose --profile lab stop
 ```
 
-Сервис api обучает модель при сборке, release берёт опубликованную модель из тома. Запускайте их по очереди, оба используют порт 8000. При необходимости остановите старый проект, занявший порты 5000 или 8000.
+[Состояния DAG](artifacts/airflow.json), [Эксперименты](artifacts/mlflow.json), [Версии и контрольные суммы](artifacts/release.json)
 
-## Запуск без Docker
+</details>
 
-Для локальной установки проверен Python 3.12 в Linux. Ниже команды Bash. В Windows используйте соответствующий интерпретатор .venv/Scripts/python.exe. Для Airflow нужен Linux, WSL2 либо контейнер.
+<details>
+<summary>CI, логи и устранение ошибок</summary>
 
-```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python benchmark.py
-python pipeline.py
-python -m unittest -v
-python pipeline.py validate
-python -m uvicorn app:create_app --factory --port 8000 --no-access-log
-```
+[Canada Sales](../.github/workflows/canada-sales.yml) запускается при изменениях проекта через push или pull request. Для ручного запуска выберите Run workflow в GitHub Actions. Проверка [коммита 967be25](https://github.com/Divan-chan/mlops/commit/967be25) прошла успешно. Результаты Docker доступны в архиве `docker-results` на странице запуска.
 
-Во втором терминале в том же окружении выполните `python smoke.py active`. Для демонстрации отказа в Bash используйте `RELEASE=broken python pipeline.py validate`. Ненулевой код возврата ожидаем. Для повторной генерации графика установите matplotlib и выполните `python chart.py`.
-
-## Полный локальный прогон в Linux
-
-```bash
-.venv/bin/python -m pip install -r tracking.txt
-python3.12 -m venv .venv-air
-.venv-air/bin/python -m pip install -r airflow.txt
-export MODEL_PYTHON="$PWD/.venv/bin/python"
-export AIRFLOW_HOME="$PWD/state/airflow"
-export AIRFLOW__CORE__DAGS_FOLDER="$PWD/dags"
-export AIRFLOW__CORE__LOAD_EXAMPLES=False
-export GIT_SHA=$(git rev-parse HEAD)
-.venv-air/bin/airflow db migrate
-.venv-air/bin/python airflow_check.py
-.venv/bin/python export.py
-.venv/bin/mlflow ui --backend-store-uri "sqlite:///$PWD/state/mlflow.db" --port 5000
-```
-
-Локальный прогон обновит файлы отчёта в artifacts. Для записи экспериментов без Airflow доступна команда `TRACK=1 .venv/bin/python pipeline.py`. Трекинг использует SQLite. MLflow хранит веса, параметры, метрики и версии локально. При переносе проекта в другую папку повторите прогон, поскольку пути в хранилище MLflow абсолютные.
-
-## Как устроен выпуск
-
-| Команда | Результат |
+| Что произошло | Что проверить |
 |---|---|
-| python pipeline.py prepare | Проверка 264 месяцев, формирование train.csv, test.csv и контрольных сумм |
-| python pipeline.py evaluate | Модель, прогнозы и MAE трёх вариантов, при TRACK=1 также MLflow |
-| python pipeline.py validate | Проверка порога, сравнение с резервом и проверка контрольных сумм |
-| python pipeline.py publish | Повторная проверка, регистрация при TRACK=1, атомарное переключение active.json |
+| Ошибка 422 | Первое число месяца и 12 значений от 0.001 до 10000 |
+| Порт 8000 занят | Остановите предыдущий сервис на этом порту |
+| Выпуск заблокирован | Сравните метрики в `state/scores.json` с условиями в `gate.json` |
+| Ошибка сервиса | Выполните `docker compose logs api` и найдите запрос по `request_id` |
 
-Вызов без аргументов выполняет все шаги. Рабочие файлы хранятся в state. Не запускайте две записи в одну папку одновременно. При сбое валидации старый active.json остаётся действующим. После смены active.json перезапустите сервис. Параметры передаются через переменные окружения, пример в .env.example. Для ручного запуска Python задайте переменные в терминале.
+Чтобы переключиться на сезонный прогноз, выполните команды ниже. Перед последней командой дождитесь готовности API.
 
-[Набор API v1](eval/cases.jsonl) содержит 12 обычных запросов, две границы и шесть ошибочных случаев. Для обычных дат тест сверяет факт и совпадение ответа API с прогнозом соответствующей версии, на границах проверяет успешный ответ и неотрицательный объём, при некорректном вводе ожидает HTTP 422. Основная MAE рассчитывается на всех [53 месяцах](artifacts/test.csv) с одинаковыми входами. Изменения данных и правил требуют новой версии набора, описания причины и повторной оценки.
+```powershell
+$env:MODEL_VERSION = 'baseline'
+docker compose up -d --force-recreate api
+docker compose exec -T api python smoke.py baseline
+```
 
-## CI и диагностика
+Чтобы вернуть Ridge, замените `baseline` на `active` в обеих командах и повторите весь блок.
 
-GitHub Actions выполняет [workflow](../.github/workflows/canada-sales.yml) при push или pull request. Он устанавливает зависимости, обучает модель, проверяет порог, тесты, сборку и HTTP. Доступ к MLflow и ключи в CI не требуются. Код 422 означает ошибку даты, длины ряда или диапазона. Если отсутствует state/active.json, сначала запустите pipeline. При BLOCK проверьте state/scores.json, gate.json и версии входов. При сбое DAG проверьте первый упавший шаг и наличие каталогов данных. Для сверки запросов используйте request_id из ответа и JSON в журнале. Подробные критерии отката в паспорте.
+[Примеры логов](artifacts/requests.jsonl), [время ответа](artifacts/latency.csv), [пороги мониторинга](project_passport.md)
+
+</details>
